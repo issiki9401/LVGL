@@ -294,14 +294,14 @@ static void create_ui(void) {
  *   Main
  * ========================= */
 
-void lv_example_image_2(void);
+void lv_example_nttulogo(void);
 
 int main(void) {
     lv_init();
     sdl_hal_init(480, 320);
 
     // create_ui();
-    lv_example_image_2();
+    lv_example_nttulogo();
 
     while(1) {
         uint32_t t = lv_timer_handler();
