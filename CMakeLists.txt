@@ -72,7 +72,7 @@ if(USE_FREERTOS)
     list(APPEND MAIN_SOURCES src/freertos_main.c src/freertos/freertos_posix_port.c ${FREERTOS_SOURCES})
     list(APPEND MAIN_LIBS freertos_config freertos_kernel)
 else()
-    list(APPEND MAIN_SOURCES src/main.c src/nttulogo.c src/lv_example_nttulogo.c)
+    list(APPEND MAIN_SOURCES src/main.c)
 endif()
 
 
@@ -122,11 +122,25 @@ target_compile_definitions(main PRIVATE LV_CONF_INCLUDE_SIMPLE)
 target_link_libraries(main ${MAIN_LIBS})
 
 # PC Status Monitor Panel target (電腦狀態監測面板)
-set(PC_MONITOR_SOURCES src/mouse_cursor_icon.c src/hal/hal.c src/pc_monitor_main.c project/pc_monitor/lv_example_pc_monitor_1.c)
+set(PC_MONITOR_SOURCES src/mouse_cursor_icon.c src/hal/hal.c project/pc_monitor/pc_monitor_main.c project/pc_monitor/lv_example_pc_monitor_1.c)
 add_executable(pc_monitor ${PC_MONITOR_SOURCES})
 target_compile_definitions(pc_monitor PRIVATE LV_CONF_INCLUDE_SIMPLE)
 target_link_libraries(pc_monitor ${MAIN_LIBS})
 add_custom_target(run_pc_monitor COMMAND ${EXECUTABLE_OUTPUT_PATH}/pc_monitor DEPENDS pc_monitor)
+
+# NTTU Logo Image Recolor target (nttulogo 圖片著色範例)
+set(NTTULOGO_SOURCES src/mouse_cursor_icon.c src/hal/hal.c project/nttulogo/nttulogo_main.c project/nttulogo/lv_example_nttulogo.c project/nttulogo/nttulogo.c)
+add_executable(nttulogo ${NTTULOGO_SOURCES})
+target_compile_definitions(nttulogo PRIVATE LV_CONF_INCLUDE_SIMPLE)
+target_link_libraries(nttulogo ${MAIN_LIBS})
+add_custom_target(run_nttulogo COMMAND ${EXECUTABLE_OUTPUT_PATH}/nttulogo DEPENDS nttulogo)
+
+# 5x5 Sudoku target (5x5 數獨遊戲)
+set(SUDOKU_SOURCES src/mouse_cursor_icon.c src/hal/hal.c project/sudoku/sudoku_main.c)
+add_executable(sudoku ${SUDOKU_SOURCES})
+target_compile_definitions(sudoku PRIVATE LV_CONF_INCLUDE_SIMPLE)
+target_link_libraries(sudoku ${MAIN_LIBS})
+add_custom_target(run_sudoku COMMAND ${EXECUTABLE_OUTPUT_PATH}/sudoku DEPENDS sudoku)
 
 
 # On Windows, GUI applications do not show a console by default,

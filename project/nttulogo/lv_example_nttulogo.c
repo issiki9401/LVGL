@@ -1,4 +1,5 @@
 #include "lvgl/lvgl.h"
+#include "lv_example_nttulogo.h"
 #if LV_USE_IMAGE && LV_USE_SLIDER
 
 static lv_obj_t * create_slider(lv_color_t color);

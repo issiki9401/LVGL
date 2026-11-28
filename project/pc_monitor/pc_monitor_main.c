@@ -19,7 +19,7 @@
 #include "project/pc_monitor/lv_example_pc_monitor.h"
 #include <SDL.h>
 
-#include "hal/hal.h"
+#include "src/hal/hal.h"
 
 /* 若設定 LVGL_AUTO_SCREENSHOT，將目前 SDL 視窗畫面儲存為 BMP 圖檔供驗證用 */
 static void save_sdl_screenshot(lv_display_t * disp, const char * filename)
