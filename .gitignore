@@ -1,12 +1,18 @@
-# Ignore build folder
+# Ignore build folders
 build/
 bin/
 
-# Ignore UI folder, this should be commited in its own repository
+# Ignore stray compiled artifacts & local CMake presets
+*.o
+*.obj
+*.exe
+*.out
+CMakeUserPresets.json
+compile_commands.json
+
+# Ignore UI folder, this should be committed in its own repository
 ui/
 
-# Ignore all dot folders, with below exceptions
+# Ignore all dot folders, except GitHub config
 .*/
-
-# VSCode
-.vscode
+!.github/
