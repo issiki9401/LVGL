@@ -142,6 +142,27 @@ target_compile_definitions(sudoku PRIVATE LV_CONF_INCLUDE_SIMPLE)
 target_link_libraries(sudoku ${MAIN_LIBS})
 add_custom_target(run_sudoku COMMAND ${EXECUTABLE_OUTPUT_PATH}/sudoku DEPENDS sudoku)
 
+# Get Started CSIE Label target (CSIE 標籤入門範例)
+set(GET_STARTED_CSIE_SOURCES src/mouse_cursor_icon.c src/hal/hal.c project/get_started/get_started_csie_main.c project/get_started/lv_example_get_started_csie.c)
+add_executable(get_started_csie ${GET_STARTED_CSIE_SOURCES})
+target_compile_definitions(get_started_csie PRIVATE LV_CONF_INCLUDE_SIMPLE)
+target_link_libraries(get_started_csie ${MAIN_LIBS})
+add_custom_target(run_get_started_csie COMMAND ${EXECUTABLE_OUTPUT_PATH}/get_started_csie DEPENDS get_started_csie)
+
+# Get Started Keypad target (3x4 手機數字鍵盤範例)
+set(GET_STARTED_KEYPAD_SOURCES src/mouse_cursor_icon.c src/hal/hal.c project/get_started/get_started_keypad_main.c project/get_started/lv_example_get_started_keypad.c)
+add_executable(get_started_keypad ${GET_STARTED_KEYPAD_SOURCES})
+target_compile_definitions(get_started_keypad PRIVATE LV_CONF_INCLUDE_SIMPLE)
+target_link_libraries(get_started_keypad ${MAIN_LIBS})
+add_custom_target(run_get_started_keypad COMMAND ${EXECUTABLE_OUTPUT_PATH}/get_started_keypad DEPENDS get_started_keypad)
+
+# FreeType CJK target (FreeType CJK 多國語言字型範例)
+set(FREETYPE_CJK_SOURCES src/mouse_cursor_icon.c src/hal/hal.c project/freetype_cjk/freetype_cjk_main.c project/freetype_cjk/lv_example_freetype_cjk.c)
+add_executable(freetype_cjk ${FREETYPE_CJK_SOURCES})
+target_compile_definitions(freetype_cjk PRIVATE LV_CONF_INCLUDE_SIMPLE)
+target_link_libraries(freetype_cjk ${MAIN_LIBS})
+add_custom_target(run_freetype_cjk COMMAND ${EXECUTABLE_OUTPUT_PATH}/freetype_cjk DEPENDS freetype_cjk)
+
 
 # On Windows, GUI applications do not show a console by default,
 # which hides log output. This ensures a console is available for logging.
