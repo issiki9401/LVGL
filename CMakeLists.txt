@@ -1,5 +1,6 @@
 cmake_minimum_required(VERSION 3.12.4)
 project(lvgl C CXX)
+include_directories(/usr/include/freetype2)
 # Set the correct FreeRTOS port for your system (e.g., Posix for WSL)
 set(FREERTOS_PORT GCC_POSIX CACHE STRING "Port for FreeRTOS on Posix environment")
 
@@ -39,7 +40,7 @@ include_directories(${PROJECT_SOURCE_DIR}/main/inc)
 option(LV_USE_DRAW_SDL "Use SDL draw unit" OFF)
 option(LV_USE_LIBPNG "Use libpng to decode PNG" OFF)
 option(LV_USE_LIBJPEG_TURBO "Use libjpeg turbo to decode JPEG" OFF)
-option(LV_USE_FFMPEG "Use libffmpeg to display video using lv_ffmpeg" OFF)
+option(LV_USE_FFMPEG "Use libffmpeg to display video using lv_ffmpeg" ON)
 option(LV_USE_FREETYPE "Use freetype library" ON)
 
 # Set C and C++ standards
@@ -162,6 +163,27 @@ add_executable(freetype_cjk ${FREETYPE_CJK_SOURCES})
 target_compile_definitions(freetype_cjk PRIVATE LV_CONF_INCLUDE_SIMPLE)
 target_link_libraries(freetype_cjk ${MAIN_LIBS})
 add_custom_target(run_freetype_cjk COMMAND ${EXECUTABLE_OUTPUT_PATH}/freetype_cjk DEPENDS freetype_cjk)
+
+# FFmpeg Practice 1 target (顯示 ffmpeg.png 圖片範例)
+set(FFMPEG_IMG_SOURCES src/mouse_cursor_icon.c src/hal/hal.c project/ffmpeg/ffmpeg_img_main.c)
+add_executable(ffmpeg_img ${FFMPEG_IMG_SOURCES})
+target_compile_definitions(ffmpeg_img PRIVATE LV_CONF_INCLUDE_SIMPLE)
+target_link_libraries(ffmpeg_img ${MAIN_LIBS})
+add_custom_target(run_ffmpeg_img COMMAND ${EXECUTABLE_OUTPUT_PATH}/ffmpeg_img DEPENDS ffmpeg_img)
+
+# FFmpeg Practice 2 target (播放 birds.mp4 影片範例)
+set(FFMPEG_BIRDS_SOURCES src/mouse_cursor_icon.c src/hal/hal.c project/ffmpeg/ffmpeg_birds_main.c)
+add_executable(ffmpeg_birds ${FFMPEG_BIRDS_SOURCES})
+target_compile_definitions(ffmpeg_birds PRIVATE LV_CONF_INCLUDE_SIMPLE)
+target_link_libraries(ffmpeg_birds ${MAIN_LIBS})
+add_custom_target(run_ffmpeg_birds COMMAND ${EXECUTABLE_OUTPUT_PATH}/ffmpeg_birds DEPENDS ffmpeg_birds)
+
+# FFmpeg Practice 3 + RTP Audio target (播放 ai-robot.mp4 並串流音訊至 VLC)
+set(FFMPEG_AI_ROBOT_SOURCES src/mouse_cursor_icon.c src/hal/hal.c project/ffmpeg/ffmpeg_ai_robot_main.c project/ffmpeg/lv_example_ffmpeg_ai_robot.c)
+add_executable(ffmpeg_ai_robot ${FFMPEG_AI_ROBOT_SOURCES})
+target_compile_definitions(ffmpeg_ai_robot PRIVATE LV_CONF_INCLUDE_SIMPLE)
+target_link_libraries(ffmpeg_ai_robot ${MAIN_LIBS})
+add_custom_target(run_ffmpeg_ai_robot COMMAND ${EXECUTABLE_OUTPUT_PATH}/ffmpeg_ai_robot DEPENDS ffmpeg_ai_robot)
 
 
 # On Windows, GUI applications do not show a console by default,
