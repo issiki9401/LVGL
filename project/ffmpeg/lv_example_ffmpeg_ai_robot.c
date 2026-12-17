@@ -21,9 +21,10 @@ bool lv_example_ffmpeg_ai_robot(const char * video_path)
     if(video_path == NULL || access(video_path, R_OK) != 0) {
         fprintf(stderr,
                 "[ffmpeg_ai_robot] 找不到影片檔案: %s\n"
-                "請將 ai-robot.mp4 上傳至以下任一路徑（工作目錄須為 ~/LVGL）：\n"
-                "  1. project/ffmpeg/ai-robot.mp4\n"
-                "  2. lvgl/examples/libs/ffmpeg/ai-robot.mp4\n",
+                "請將影片上傳至以下任一路徑（工作目錄須為 ~/LVGL）：\n"
+                "  1. project/ffmpeg/TSMC.mp4\n"
+                "  2. project/ffmpeg/ai-robot.mp4\n"
+                "  3. lvgl/examples/libs/ffmpeg/ai-robot.mp4\n",
                 video_path != NULL ? video_path : "(null)");
 
         lv_obj_t * label = lv_label_create(lv_screen_active());
@@ -32,8 +33,9 @@ bool lv_example_ffmpeg_ai_robot(const char * video_path)
         lv_obj_set_style_text_align(label, LV_TEXT_ALIGN_CENTER, 0);
         lv_label_set_text(
             label,
-            "ai-robot.mp4 not found!\n\n"
-            "Please upload ai-robot.mp4 to one of:\n"
+            "MP4 video not found!\n\n"
+            "Please upload TSMC.mp4 or ai-robot.mp4 to one of:\n"
+            "  - project/ffmpeg/TSMC.mp4\n"
             "  - project/ffmpeg/ai-robot.mp4\n"
             "  - lvgl/examples/libs/ffmpeg/ai-robot.mp4\n\n"
             "(Run from ~/LVGL working directory)");

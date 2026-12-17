@@ -1,19 +1,19 @@
 # LVGL FFmpeg 影音播放與 RTP/VLC 串流整合
 
-本資料夾整理並實作了兩份課程簡報的內容：
-1. **《LVGL播放mp3 by VLC, ffmpeg》**：透過 Linux `ffmpeg` 將 MP3 或 MP4 音訊以 RTP 串流傳送到 Windows VLC 播放。
-2. **《LVGL播放mp4》**：啟用 LVGL FFmpeg 解碼與播放器，完成顯示圖片、播放 `birds.mp4` 與播放 `ai-robot.mp4`（含同步音訊串流）。
+本資料夾整理並實作了兩份課程簡報的 5 個測試與實作項目，並已全部加入 VS Code **Run and Debug** 清單。
 
 > [!IMPORTANT]
-> 所有 LVGL 程式執行時的工作目錄**必須在 `~/LVGL`**（不可在 `~/LVGL/build`），否則 `A:lvgl/...` 等相對路徑會找不到檔案。
+> 所有 LVGL 程式執行時的工作目錄**必須在 `~/LVGL`**（不可在 `~/LVGL/build`），否則相對路徑會找不到檔案。
 
 ---
 
-## 1. Windows 端前置步驟（接收端）
+## 1. Windows 本地前置步驟（接收端，必須在 Windows 執行）
+
+在啟動需要聲音的項目（`Debug 1`、`Debug 2`、`Debug 5`）前，請先在 **Windows 本地端** 完成：
 
 1. 安裝 VLC（例如 `vlc-3.0.21-win32.exe`）。
-2. 設定防火牆（若連線被擋可暫時關閉防火牆／防毒軟體，或在 Windows 防火牆新增 **Inbound Rule 允許 UDP Port 1234**）。
-3. 在 Windows `cmd` 開啟 VLC 監聽 RTP/UDP 串流：
+2. 在 Windows 防火牆新增 **Inbound Rule 允許 UDP Port 1234**（或暫時關閉防火牆／防毒軟體）。
+3. 在 Windows `cmd` 查詢本機 IP（`ipconfig`），並執行以下指令啟動 VLC 監聽：
    ```cmd
    "C:\Program Files (x86)\VideoLAN\VLC\VLC.exe" udp://@:1234 --sout-all --loop
    ```
@@ -21,77 +21,36 @@
 
 ---
 
-## 2. 上傳 `02.mp3` 與 `ai-robot.mp4`
+## 2. 偵錯清單（VS Code Run and Debug）
 
-在 Windows 使用 **Git Bash** 上傳檔案到伺服器（`220??` 請換成自己的 SSH Port）：
+所有 5 個項目都已加入 `.vscode/launch.json`，`Debug 1`、`Debug 2`、`Debug 5` 啟動時會提示確認 Windows 接收 IP（預設 `10.1.78.27`，直接按 Enter 即可）：
 
-- **上傳 `02.mp3`**（供第二份簡報第 3 頁使用）：
-  ```bash
-  scp -P220?? 02.mp3 sshuser@es2.nttu.edu.tw:LVGL/
-  ```
-  *(也可放在 `~/LVGL/project/ffmpeg/02.mp3`)*
-
-- **上傳 `ai-robot.mp4`**（供第一份簡報練習 3 與第二份簡報第 4 頁使用）：
-  ```bash
-  scp -P220?? ai-robot.mp4 sshuser@es2.nttu.edu.tw:LVGL/project/ffmpeg/
-  ```
-  *(也可放在 `~/LVGL/lvgl/examples/libs/ffmpeg/ai-robot.mp4`，程式會依序自動尋找。)*
+| 偵錯清單項目 | 執行檔 | 視窗大小 | 使用檔案 | 說明 |
+| --- | --- | --- | --- | --- |
+| `Debug 1: FFmpeg 串流 02.mp3 -> VLC (簡報二 測試1)` | `bin/ffmpeg_stream_mp3` | `480x260` | `project/ffmpeg/02.mp3` | 開啟控制介面並自動將 `02.mp3` 透過 RTP 串流到 Windows VLC（含 Restart / Stop 按鈕） |
+| `Debug 2: FFmpeg 串流 TSMC.mp4 純音訊 -> VLC (簡報二 測試2)` | `bin/ffmpeg_stream_mp4_audio` | `480x260` | `project/ffmpeg/TSMC.mp4` | 開啟控制介面並自動抽取 `TSMC.mp4` 純音訊（`-vn`）透過 RTP 串流到 Windows VLC |
+| `Debug 3: FFmpeg 顯示 ffmpeg.png (簡報一 練習1)` | `bin/ffmpeg_img` | `320x480` | `lvgl/examples/libs/ffmpeg/ffmpeg.png` | 呼叫 `lv_example_ffmpeg_1()` 顯示圖片 |
+| `Debug 4: FFmpeg 播放 birds.mp4 (簡報一 練習2)` | `bin/ffmpeg_birds` | `320x480` | `lvgl/examples/libs/ffmpeg/birds.mp4` | 呼叫 `lv_example_ffmpeg_2()` 循環播放影片 |
+| `Debug 5: FFmpeg 播放 TSMC.mp4 + RTP音訊 (簡報一 練習3 整合版)` | `bin/ffmpeg_ai_robot` | `640x480` | `project/ffmpeg/TSMC.mp4` | 640×480 視窗循環播放 `TSMC.mp4` 畫面，並同步於背景以 `-vn` 串流聲音到 Windows VLC |
 
 ---
 
-## 3. 第二份簡報：FFmpeg RTP 音訊串流
+## 3. 終端機執行方式
 
-預設目標 IP 為 `10.1.78.27`、Port 為 `1234`，可透過 `--ip` / `--port` 參數或環境變數 `RTP_TARGET_IP` / `RTP_TARGET_PORT` 更換。
-
-### 串流 MP3 檔案（第 3 頁）
 ```bash
 cd ~/LVGL
-./project/ffmpeg/stream_mp3.sh
-# 更換目標 IP 或加上循環播放：
-./project/ffmpeg/stream_mp3.sh --loop --ip <你的Windows_IP>
-# 或指定其他檔案：
-./project/ffmpeg/stream_mp3.sh 02.mp3 <你的Windows_IP> 1234
-```
 
-### 抽取 MP4 純音訊串流（第 4 頁，`-vn`）
-```bash
-cd ~/LVGL
-./project/ffmpeg/stream_mp4_audio.sh
-# 循環播放並指定 IP：
-./project/ffmpeg/stream_mp4_audio.sh --loop --ip <你的Windows_IP>
-```
+# 簡報二 測試 1（純 CLI 腳本或 LVGL 控制介面）
+./project/ffmpeg/stream_mp3.sh --ip <你的Windows_IP>
+./bin/ffmpeg_stream_mp3 --ip <你的Windows_IP>
 
-也可在 VS Code 透過 **Terminal → Run Task** 執行 `Stream MP3 Audio (RTP -> VLC)` 或 `Stream MP4 Audio (RTP -> VLC)`。
+# 簡報二 測試 2（純 CLI 腳本或 LVGL 控制介面）
+./project/ffmpeg/stream_mp4_audio.sh --ip <你的Windows_IP>
+./bin/ffmpeg_stream_mp4_audio --ip <你的Windows_IP>
 
----
-
-## 4. 第一份簡報與影音整合實作
-
-已於 `lv_conf.h` 開啟 `LV_USE_FFMPEG 1` 與 `LV_FFMPEG_PLAYER_USE_LV_FS 1`，並於 `CMakeLists.txt` 加入 `/usr/include/freetype2` 與 `LV_USE_FFMPEG=ON`，建立三個獨立執行檔：
-
-| 目標名稱 | 對應簡報 | 視窗大小 | 功能說明 |
-| --- | --- | --- | --- |
-| `ffmpeg_img` | 練習 1（第 10–11 頁） | `320x480` | 顯示 `lvgl/examples/libs/ffmpeg/ffmpeg.png` |
-| `ffmpeg_birds` | 練習 2（第 12–13 頁） | `320x480` | 循環播放 `lvgl/examples/libs/ffmpeg/birds.mp4` |
-| `ffmpeg_ai_robot` | 練習 3（第 14–17 頁）+ 簡報二第 4 頁 | `640x480` | 畫面播放 `ai-robot.mp4`，並同步於背景啟動 `ffmpeg -vn` 將音訊以 RTP 串流到 Windows VLC |
-
-### 終端機執行方式
-```bash
-cd ~/LVGL
+# 簡報一 練習 1~3
 ./bin/ffmpeg_img
 ./bin/ffmpeg_birds
-./bin/ffmpeg_ai_robot
+./bin/ffmpeg_ai_robot --ip <你的Windows_IP>
+./bin/ffmpeg_ai_robot --no-audio   # 只播畫面、不串流音訊
 ```
-
-`ffmpeg_ai_robot` 支援額外參數：
-```bash
-./bin/ffmpeg_ai_robot --ip <你的Windows_IP> --port 1234
-./bin/ffmpeg_ai_robot --no-audio   # 只播畫面、不啟動 RTP 音訊串流
-```
-或用環境變數：`RTP_TARGET_IP=<你的Windows_IP> ./bin/ffmpeg_ai_robot`。
-
-### VS Code Debug 執行方式
-在左側 **Run and Debug** 選單選擇以下任一組態並按下啟動（已設定 `"cwd": "${workspaceFolder}"`）：
-- `Debug FFmpeg Image (練習1: ffmpeg.png)`
-- `Debug FFmpeg Birds (練習2: birds.mp4)`
-- `Debug FFmpeg AI Robot (練習3: ai-robot.mp4 + RTP音訊)`

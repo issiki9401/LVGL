@@ -22,8 +22,9 @@ print_usage() {
   -h, --help        顯示此說明
 
 預設尋找順序:
-  1. project/ffmpeg/ai-robot.mp4
-  2. lvgl/examples/libs/ffmpeg/ai-robot.mp4
+  1. project/ffmpeg/TSMC.mp4
+  2. project/ffmpeg/ai-robot.mp4
+  3. lvgl/examples/libs/ffmpeg/ai-robot.mp4
 
 範例:
   ./project/ffmpeg/stream_mp4_audio.sh
@@ -102,7 +103,7 @@ if [[ -n "$INPUT_FILE" ]]; then
     fi
 else
     cd "$REPO_ROOT"
-    for candidate in "project/ffmpeg/ai-robot.mp4" "lvgl/examples/libs/ffmpeg/ai-robot.mp4"; do
+    for candidate in "project/ffmpeg/TSMC.mp4" "project/ffmpeg/ai-robot.mp4" "lvgl/examples/libs/ffmpeg/ai-robot.mp4"; do
         if [[ -f "$candidate" ]]; then
             INPUT_FILE="$candidate"
             break

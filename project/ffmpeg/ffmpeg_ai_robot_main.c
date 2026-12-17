@@ -96,6 +96,7 @@ static pid_t start_audio_stream(const char * video_path, const char * ip, const 
 static const char * resolve_default_video_path(void)
 {
     static const char * const candidates[] = {
+        "project/ffmpeg/TSMC.mp4",
         "project/ffmpeg/ai-robot.mp4",
         "lvgl/examples/libs/ffmpeg/ai-robot.mp4",
     };

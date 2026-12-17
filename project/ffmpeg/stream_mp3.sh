@@ -22,8 +22,9 @@ print_usage() {
   -h, --help        顯示此說明
 
 預設尋找順序:
-  1. 02.mp3
-  2. project/ffmpeg/02.mp3
+  1. project/ffmpeg/02.mp3
+  2. 02.mp3
+  3. project/sudoku/02.mp3
 
 範例:
   ./project/ffmpeg/stream_mp3.sh
@@ -102,7 +103,7 @@ if [[ -n "$INPUT_FILE" ]]; then
     fi
 else
     cd "$REPO_ROOT"
-    for candidate in "02.mp3" "project/ffmpeg/02.mp3"; do
+    for candidate in "project/ffmpeg/02.mp3" "02.mp3" "project/sudoku/02.mp3"; do
         if [[ -f "$candidate" ]]; then
             INPUT_FILE="$candidate"
             break

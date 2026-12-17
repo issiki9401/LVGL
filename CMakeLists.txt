@@ -178,12 +178,26 @@ target_compile_definitions(ffmpeg_birds PRIVATE LV_CONF_INCLUDE_SIMPLE)
 target_link_libraries(ffmpeg_birds ${MAIN_LIBS})
 add_custom_target(run_ffmpeg_birds COMMAND ${EXECUTABLE_OUTPUT_PATH}/ffmpeg_birds DEPENDS ffmpeg_birds)
 
-# FFmpeg Practice 3 + RTP Audio target (播放 ai-robot.mp4 並串流音訊至 VLC)
+# FFmpeg Practice 3 + RTP Audio target (播放 TSMC.mp4 / ai-robot.mp4 並串流音訊至 VLC)
 set(FFMPEG_AI_ROBOT_SOURCES src/mouse_cursor_icon.c src/hal/hal.c project/ffmpeg/ffmpeg_ai_robot_main.c project/ffmpeg/lv_example_ffmpeg_ai_robot.c)
 add_executable(ffmpeg_ai_robot ${FFMPEG_AI_ROBOT_SOURCES})
 target_compile_definitions(ffmpeg_ai_robot PRIVATE LV_CONF_INCLUDE_SIMPLE)
 target_link_libraries(ffmpeg_ai_robot ${MAIN_LIBS})
 add_custom_target(run_ffmpeg_ai_robot COMMAND ${EXECUTABLE_OUTPUT_PATH}/ffmpeg_ai_robot DEPENDS ffmpeg_ai_robot)
+
+# FFmpeg RTP Audio Stream MP3 target (簡報二測試1：串流 02.mp3 至 Windows VLC)
+set(FFMPEG_STREAM_MP3_SOURCES src/mouse_cursor_icon.c src/hal/hal.c project/ffmpeg/ffmpeg_stream_mp3_main.c project/ffmpeg/ffmpeg_rtp_audio_ui.c)
+add_executable(ffmpeg_stream_mp3 ${FFMPEG_STREAM_MP3_SOURCES})
+target_compile_definitions(ffmpeg_stream_mp3 PRIVATE LV_CONF_INCLUDE_SIMPLE)
+target_link_libraries(ffmpeg_stream_mp3 ${MAIN_LIBS})
+add_custom_target(run_ffmpeg_stream_mp3 COMMAND ${EXECUTABLE_OUTPUT_PATH}/ffmpeg_stream_mp3 DEPENDS ffmpeg_stream_mp3)
+
+# FFmpeg RTP Audio Stream MP4 Audio-Only target (簡報二測試2：串流 TSMC.mp4 純音訊至 Windows VLC)
+set(FFMPEG_STREAM_MP4_AUDIO_SOURCES src/mouse_cursor_icon.c src/hal/hal.c project/ffmpeg/ffmpeg_stream_mp4_audio_main.c project/ffmpeg/ffmpeg_rtp_audio_ui.c)
+add_executable(ffmpeg_stream_mp4_audio ${FFMPEG_STREAM_MP4_AUDIO_SOURCES})
+target_compile_definitions(ffmpeg_stream_mp4_audio PRIVATE LV_CONF_INCLUDE_SIMPLE)
+target_link_libraries(ffmpeg_stream_mp4_audio ${MAIN_LIBS})
+add_custom_target(run_ffmpeg_stream_mp4_audio COMMAND ${EXECUTABLE_OUTPUT_PATH}/ffmpeg_stream_mp4_audio DEPENDS ffmpeg_stream_mp4_audio)
 
 
 # On Windows, GUI applications do not show a console by default,
