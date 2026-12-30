@@ -35,7 +35,7 @@ if "%SSH_INPUT%"=="" (
     exit /b 1
 )
 
-"%GIT_BASH%" "%~dp0run_nttuai_av_remote.sh" --ssh "%SSH_INPUT%"
+"%GIT_BASH%" "%~dp0run_nttuai_av_remote.sh" "%SSH_INPUT%"
 set "EXIT_CODE=%ERRORLEVEL%"
 if not "%EXIT_CODE%"=="0" pause
 exit /b %EXIT_CODE%
