@@ -24,5 +24,6 @@ if "%GIT_BASH%"=="" (
     exit /b 1
 )
 
-"%GIT_BASH%" "%~dp0run_nttuai_av.sh" %*
-exit /b %ERRORLEVEL%
+"%GIT_BASH%" "%~dp0run_nttuai_av_wsl.sh" %*
+set "EXIT_CODE=%ERRORLEVEL%"
+exit /b %EXIT_CODE%
