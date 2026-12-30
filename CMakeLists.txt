@@ -185,6 +185,13 @@ target_compile_definitions(ffmpeg_tsmc PRIVATE LV_CONF_INCLUDE_SIMPLE)
 target_link_libraries(ffmpeg_tsmc ${MAIN_LIBS})
 add_custom_target(run_ffmpeg_tsmc COMMAND ${EXECUTABLE_OUTPUT_PATH}/ffmpeg_tsmc DEPENDS ffmpeg_tsmc)
 
+# NTTUAI AV Player target (播放 NTTUAI.mp4 影片與聲音整合專案)
+set(NTTUAI_AV_SOURCES src/mouse_cursor_icon.c src/hal/hal.c project/nttuai_av/nttuai_av_main.c project/nttuai_av/lv_example_nttuai_av.c)
+add_executable(nttuai_av ${NTTUAI_AV_SOURCES})
+target_compile_definitions(nttuai_av PRIVATE LV_CONF_INCLUDE_SIMPLE)
+target_link_libraries(nttuai_av ${MAIN_LIBS})
+add_custom_target(run_nttuai_av COMMAND ${EXECUTABLE_OUTPUT_PATH}/nttuai_av DEPENDS nttuai_av)
+
 
 
 # On Windows, GUI applications do not show a console by default,
