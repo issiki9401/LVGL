@@ -192,6 +192,25 @@ target_compile_definitions(nttuai_av PRIVATE LV_CONF_INCLUDE_SIMPLE)
 target_link_libraries(nttuai_av ${MAIN_LIBS})
 add_custom_target(run_nttuai_av COMMAND ${EXECUTABLE_OUTPUT_PATH}/nttuai_av DEPENDS nttuai_av)
 
+# Smartwatch Demo target (智慧手錶專案 320x360)
+set(SMARTWATCH_SOURCES
+    src/mouse_cursor_icon.c
+    src/hal/hal.c
+    project/smartwatch/smartwatch_main.c
+    project/smartwatch/smartwatch_app.c
+    project/smartwatch/sw_page_watchface.c
+    project/smartwatch/sw_page_control.c
+    project/smartwatch/sw_page_health.c
+    project/smartwatch/sw_page_weather.c
+    project/smartwatch/sw_page_music.c
+    project/smartwatch/sw_page_stopwatch.c
+    project/smartwatch/sw_page_notifications.c
+)
+add_executable(smartwatch ${SMARTWATCH_SOURCES})
+target_compile_definitions(smartwatch PRIVATE LV_CONF_INCLUDE_SIMPLE)
+target_link_libraries(smartwatch ${MAIN_LIBS})
+add_custom_target(run_smartwatch COMMAND ${EXECUTABLE_OUTPUT_PATH}/smartwatch DEPENDS smartwatch)
+
 
 
 # On Windows, GUI applications do not show a console by default,
